@@ -55,12 +55,9 @@ jQuery(function($) {
      --------------------------------*/
     CALIBER_SETTINGS.parallaxScrolling = function() {
 
-        if ($.isFunction($.fn.localScroll)) {
-            $('#parallax-nav-primary').localScroll(800);
-            $('#parallax-nav-dark').localScroll(800);
-            $('#parallax-mobile-menu').localScroll(800);
-
-        }
+        // El scroll suave de los menús ahora es nativo (scroll-behavior en
+        // responsive.css). jquery.scrollTo 1.4.6 anima <body>, lo que ya no
+        // funciona en navegadores modernos y dejaba los enlaces sin efecto.
 
         if ($.isFunction($.fn.parallax)) {
 
@@ -216,6 +213,12 @@ jQuery(function($) {
         $(".menu-toggle").on('click', function() {
             $(".menu-mobile.cssmenu").toggleClass("open");
             $(this).toggleClass("mdi-menu mdi-close");
+        });
+
+        // Cerrar el menú móvil al elegir una sección
+        $(".menu-mobile ul.menu").on('click', 'a', function() {
+            $(".menu-mobile.cssmenu").removeClass("open");
+            $(".menu-toggle").removeClass("mdi-close").addClass("mdi-menu");
         });
 
         $('.menu-mobile.cssmenu li.has-sub a').on('click', function(e) {
