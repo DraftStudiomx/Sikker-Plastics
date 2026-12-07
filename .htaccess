@@ -3,14 +3,14 @@
 DirectoryIndex index.html
 
 # Redirigir www -> dominio sin www y forzar HTTPS.
-# IMPORTANTE: activar SOLO cuando el SSL (AutoSSL de cPanel) ya esté emitido
-# para sikkerplastics.com; antes de eso el navegador mostraría error de certificado.
-# <IfModule mod_rewrite.c>
-#     RewriteEngine On
-#     RewriteCond %{HTTPS} off [OR]
-#     RewriteCond %{HTTP_HOST} ^www\. [NC]
-#     RewriteRule ^ https://sikkerplastics.com%{REQUEST_URI} [L,R=301]
-# </IfModule>
+# Requiere el SSL de AutoSSL (cPanel) para sikkerplastics.com y www, y que el
+# DNS esté en "DNS only" (con proxy de Cloudflare podría generar un bucle).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^ https://sikkerplastics.com%{REQUEST_URI} [L,R=301]
+</IfModule>
 
 # Compresión
 <IfModule mod_deflate.c>
